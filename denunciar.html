@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Envie uma sugestão para o Júri das Minúsculas Causas. Projeto de entretenimento e votação, sem vínculo oficial.">
+  <title>Denunciar uma causa | Júri das Minúsculas Causas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --black:#101010; --dark:#171717; --card:#1d1d1d; --white:#fff;
+      --muted:#a3a3a3; --yellow:#ffc928; --orange:#ff8b24;
+      --border:#303030; --green:#83d49a; --red:#ff8b8b;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:var(--black);color:var(--white);font-family:'Montserrat',Arial,sans-serif}
+    button,input,textarea{font:inherit} button{cursor:pointer}
+    .container{width:min(900px,90%);margin:0 auto}
+    header{height:82px;border-bottom:1px solid var(--border);display:flex;align-items:center;background:rgba(16,16,16,.94)}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;color:white;text-decoration:none}
+    .logo-icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--yellow);color:#111;font-size:21px}
+    .logo-name{font-size:19px;font-weight:900;letter-spacing:1px}
+    .logo-sub{color:var(--yellow);font-size:9px;font-weight:800;letter-spacing:1.7px;margin-top:3px}
+    .nav-note{color:#aaa;font-size:10px;font-weight:800;letter-spacing:1.5px;text-align:right}
+    main{padding:76px 0 90px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:2.5px;margin-bottom:22px}
+    .eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:900;letter-spacing:-2.5px;margin-bottom:18px}
+    h1 span,.accent{color:var(--yellow)}
+    .intro{max-width:680px;color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:28px}
+    .notice{border:1px solid #59431b;background:#241f15;border-radius:12px;padding:18px 20px;margin-bottom:26px;color:#d5c9ad;font-size:11px;line-height:1.9}
+    .notice strong{color:var(--yellow)}
+    .form-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}
+    .form-card h2{font-size:17px;font-weight:900;margin-bottom:8px}
+    .form-card .sub{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:22px}
+    form{display:grid;gap:13px}
+    label{font-size:10px;font-weight:800;color:#ddd;letter-spacing:.5px}
+    input,textarea{width:100%;margin-top:7px;background:#141414;border:1px solid #454545;border-radius:8px;padding:15px;color:white;outline:0;font-size:11px}
+    input:focus,textarea:focus{border-color:var(--yellow)}
+    textarea{min-height:145px;resize:vertical;line-height:1.8}
+    .primary-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:8px;background:var(--yellow);color:#111;padding:15px 20px;font-size:10px;font-weight:900;text-decoration:none;transition:.2s}
+    .primary-button:hover{background:var(--orange);transform:translateY(-1px)}
+    .back-button{display:inline-flex;align-items:center;gap:9px;color:#ddd;text-decoration:none;font-size:10px;font-weight:900;margin-top:20px;padding:12px 0}
+    .back-button:hover{color:var(--yellow)}
+    .form-note{color:#888;font-size:9px;line-height:1.8}
+    .form-message{display:none;padding:13px 15px;border-radius:8px;font-size:11px;line-height:1.8}
+    .form-message.success{display:block;background:#173321;color:var(--green);border:1px solid #285b39}
+    .form-message.error{display:block;background:#351b1b;color:var(--red);border:1px solid #673232}
+    footer{border-top:1px solid var(--border);padding:25px 0}
+    footer p{color:#999;font-size:10px;line-height:1.9}
+    .footer-name{color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+    @media(max-width:540px){header{height:72px}.nav-note{display:none}main{padding:55px 0 65px}h1{letter-spacing:-1.5px}.form-card{padding:21px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">
+        <div class="logo-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <div><div class="logo-name">JÚRI</div><div class="logo-sub">DAS MINÚSCULAS CAUSAS</div></div>
+      </a>
+      <div class="nav-note">SUGIRA UMA CAUSA PARA O JÚRI</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow"><span></span> PARTICIPE DO JÚRI</div>
+    <h1>VIU UMA POLÊMICA<br>NA <span>INTERNET?</span></h1>
+    <p class="intro">Conte o que aconteceu e envie sua sugestão. Nossa equipe poderá analisar o conteúdo e, se aprovado, ele aparecerá na página principal para a comunidade acompanhar e votar.</p>
+
+    <div class="notice">
+      <strong>AVISO IMPORTANTE:</strong> Este projeto não possui vínculo com órgãos do Poder Judiciário ou instituições governamentais. É apenas uma brincadeira, criada para entretenimento e votação de causas e situações da internet. Não é um serviço oficial, não oferece orientação jurídica e nenhuma denúncia oficial é realizada por meio deste site.
+    </div>
+
+    <section class="form-card">
+      <h2>DENUNCIAR UMA CAUSA</h2>
+      <p class="sub">Preencha os campos abaixo. O envio não publica a causa automaticamente: ela ficará pendente até ser analisada pela administração.</p>
+
+      <form id="reportForm">
+        <label for="causeTitle">TÍTULO DA CAUSA
+          <input id="causeTitle" type="text" maxlength="120" minlength="5" placeholder="Ex.: Quem terminou a amizade por causa de um jogo?" required>
+        </label>
+        <label for="causeDescription">O QUE ACONTECEU?
+          <textarea id="causeDescription" maxlength="1000" minlength="10" placeholder="Conte a situação com clareza. Evite incluir dados pessoais, insultos ou informações privadas." required></textarea>
+        </label>
+        <label for="causeLink">LINK DA PUBLICAÇÃO (OPCIONAL)
+          <input id="causeLink" type="url" maxlength="2048" placeholder="https://...">
+        </label>
+        <button class="primary-button" id="submitButton" type="submit">ENVIAR SUGESTÃO <i class="fa-solid fa-paper-plane"></i></button>
+        <p class="form-note">Ao enviar, você confirma que não está incluindo dados pessoais sensíveis ou conteúdo que exponha alguém. Sugestões ofensivas, falsas ou que violem a privacidade poderão ser rejeitadas.</p>
+        <div class="form-message" id="formMessage" role="status"></div>
+      </form>
+    </section>
+
+    <a class="back-button" href="index.html"><i class="fa-solid fa-arrow-left"></i> VOLTAR PARA A PÁGINA PRINCIPAL</a>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-name">JÚRI DAS MINÚSCULAS CAUSAS</div>
+      <p>Este projeto não possui vínculo com órgãos do Poder Judiciário ou instituições governamentais. É apenas uma brincadeira para entretenimento e votação, sem caráter oficial.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://cjfhwbtovszakfqecsma.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Ls1xwI_Hvykuw1yMdHXkQA_mTbz0vGl';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const form = document.getElementById('reportForm');
+    const message = document.getElementById('formMessage');
+    const submitButton = document.getElementById('submitButton');
+
+    function safeHttpUrl(value) {
+      if (!value) return null;
+      try {
+        const url = new URL(value);
+        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+      } catch (_) {}
+      return null;
+    }
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = `form-message ${type}`;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      message.className = 'form-message';
+      message.textContent = '';
+
+      const title = document.getElementById('causeTitle').value.trim();
+      const description = document.getElementById('causeDescription').value.trim();
+      const rawLink = document.getElementById('causeLink').value.trim();
+      const sourceUrl = rawLink ? safeHttpUrl(rawLink) : null;
+
+      if (title.length < 5 || description.length < 10) {
+        showMessage('Escreva um título com pelo menos 5 caracteres e uma descrição com pelo menos 10.', 'error');
+        return;
+      }
+      if (rawLink && !sourceUrl) {
+        showMessage('O link informado não parece ser um endereço HTTP ou HTTPS válido.', 'error');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.style.opacity = '.65';
+      submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ENVIANDO...';
+
+      try {
+        const { error } = await supabase.from('tmc_suggestions').insert([{
+          title,
+          description,
+          source_url: sourceUrl,
+          status: 'pending'
+        }]);
+
+        if (error) throw error;
+        form.reset();
+        showMessage('Sugestão enviada com sucesso! Ela ficará pendente até ser analisada pela equipe do Júri.', 'success');
+      } catch (error) {
+        console.error('Erro ao enviar sugestão:', error);
+        showMessage('Não foi possível enviar agora. Verifique sua conexão e as permissões da tabela no Supabase.', 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.style.opacity = '1';
+        submitButton.innerHTML = 'ENVIAR SUGESTÃO <i class="fa-solid fa-paper-plane"></i>';
+      }
+    });
+  </script>
+</body>
+</html>
